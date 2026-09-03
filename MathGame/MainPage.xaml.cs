@@ -137,7 +137,7 @@
         }
 
         private async void ProcessarResposta(bool acertou, bool tempoEsgotado)
-        {
+            {
             btOk.IsEnabled = false;
 
             if (acertou && !tempoEsgotado)
@@ -145,6 +145,7 @@
                 iAcertosCount++;
                 lbAcertou.Text = $"Acertos: {iAcertosCount}";
                 imR.Source = "win.png";
+            }
 
                 int multiplicadorDificuldade = pkDificuldade.SelectedIndex + 1;
                 int pontosBase = 10 * multiplicadorDificuldade;
@@ -175,8 +176,8 @@
             }
             else
             {
-                GeraJogo();
-            }
+            GeraJogo();
+        }
         }
 
         private async void ExibirEstatisticasFinais()
@@ -196,7 +197,7 @@
 
             await DisplayAlertAsync("Estatísticas Finais", mensagem, "Jogar Novamente");
             IniciarPartida();
-        }
+            }
 
         private void pkDificuldade_SelectedIndexChanged(object sender, EventArgs e)
         {
